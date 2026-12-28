@@ -6,9 +6,9 @@
   <title>청송파천우체국 EMS 요금 계산기</title>
   <style>
     :root {
-      --primary: #EE2E24;
-      --primary-dark: #c9221a;
-      --bg: #f5f6f8;
+      --primary: #d94336;
+      --primary-dark: #b93226;
+      --bg: #f3f4f6;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
@@ -26,176 +26,456 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 20px 16px 40px;
+      padding-bottom: 48px;
+    }
+
+    .top-banner {
+      background: linear-gradient(90deg, #d84739 0%, #c8382b 100%);
+      color: #fff;
+      padding: 24px 20px;
+    }
+
+    .top-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ems-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #fff;
+      color: #d84739;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-banner h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .top-banner p {
+      font-size: 0.96rem;
+      opacity: 0.95;
     }
 
     .container {
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    .header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #fff;
-      border-radius: 16px 16px 0 0;
-      padding: 24px 20px;
-      text-align: center;
-    }
-
-    .header h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      font-size: 0.88rem;
-      opacity: 0.94;
+      max-width: 900px;
+      margin: 24px auto 0;
+      padding: 0 16px;
     }
 
     .card {
       background: var(--card);
-      border-radius: 0 0 16px 16px;
-      padding: 24px 20px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    select, input[type="number"] {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.98rem;
-      color: var(--text);
-      background-color: #fff;
-      transition: border-color 0.2s ease;
-    }
-
-    select:focus, input[type="number"]:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .vol-box {
-      background: #f9fafb;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       margin-bottom: 20px;
     }
 
-    .vol-title {
-      font-size: 0.88rem;
-      font-weight: 700;
+    .section-label {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z'/%3E%3C/svg%3E") no-repeat 15px center / 19px 19px;
       margin-bottom: 10px;
+    }
+
+    .search-input:focus, .country-select:focus, .weight-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217, 67, 54, 0.12);
+    }
+
+    .country-select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--text);
+      background-color: #fff;
+      margin-bottom: 24px;
+    }
+
+    .weight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .weight-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .gauge-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 64px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step-btn {
+      height: 60px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 14px;
+      background: #fff;
+      color: #111827;
+      font-size: 1.65rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .step-btn:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    .weight-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 60px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 14px;
+      background: #fff;
+      padding: 0 48px;
+    }
+
+    .weight-box input {
+      width: 100%;
+      border: none;
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #111827;
+      background: transparent;
+      -moz-appearance: textfield;
+    }
+
+    .weight-box input::-webkit-outer-spin-button,
+    .weight-box input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .weight-unit {
+      position: absolute;
+      right: 18px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .slider-wrap {
+      margin-bottom: 24px;
+    }
+
+    input[type="range"].gauge-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--primary) 0%, var(--primary) 6.45%, #d1d5db 6.45%, #d1d5db 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].gauge-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    input[type="range"].gauge-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    .vol-toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .vol-title span {
-      font-size: 0.78rem;
-      font-weight: 500;
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .vol-formula {
+      font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .vol-panel {
+      display: none;
+      margin-top: 16px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .vol-panel.active {
+      display: block;
+    }
+
+    .box-preset-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    .box-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .box-chip {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .box-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .box-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
     .vol-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .vol-grid input {
-      padding: 10px;
-      font-size: 0.92rem;
-      text-align: center;
-    }
-
-    .result-card {
-      background: #fff5f5;
-      border: 1.5px solid #ffd5d2;
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .result-badge {
-      display: inline-block;
-      background: #ffe4e2;
-      color: var(--primary-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .result-label {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .result-price {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .result-detail {
-      font-size: 0.84rem;
-      color: #4b5563;
-      line-height: 1.5;
-    }
-
-    .notice {
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #f9fafb;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      line-height: 1.55;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
       gap: 10px;
     }
 
-    .btn {
-      display: block;
+    .vol-grid input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 11px 12px;
+      border: 1.5px solid #d1d5db;
       border-radius: 10px;
       font-size: 0.95rem;
-      font-weight: 700;
       text-align: center;
+      background: #fff;
+    }
+
+    .vol-summary {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #4b5563;
+    }
+
+    .result-card {
+      background: #fff8f7;
+      border: 1.5px solid #e6a19a;
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(217, 67, 54, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #b93226;
+    }
+
+    .type-pill {
+      border: 1px solid #e5b7b2;
+      background: #fff;
+      color: #4b5563;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .result-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .meta-line {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .zone-badge {
+      display: inline-block;
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .applied-weight {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .weight-basis {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-left: 6px;
+    }
+
+    .price-block {
+      text-align: right;
+    }
+
+    .price-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .price-value {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .price-value span {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+      margin-left: 2px;
+    }
+
+    .result-notes {
+      border-top: 1px solid #f0d3d0;
+      padding-top: 14px;
+      font-size: 0.9rem;
+      color: #4b5563;
+      line-height: 1.65;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 800;
       text-decoration: none;
-      transition: opacity 0.2s ease, transform 0.1s ease;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.94;
     }
 
     .btn:active {
@@ -203,84 +483,147 @@
     }
 
     .btn-kakao {
-      background-color: #FEE500;
+      background: #fae100;
       color: #191919;
     }
 
     .btn-blog {
-      background-color: #1f2937;
-      color: #ffffff;
+      background: #fff;
+      color: #111827;
+      border: 1.5px solid #d1d5db;
     }
 
-    .btn:hover {
-      opacity: 0.92;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 16px;
+    @media (max-width: 640px) {
+      .top-banner h1 {
+        font-size: 1.32rem;
+      }
+      .card, .result-card {
+        padding: 20px 16px;
+      }
+      .price-value {
+        font-size: 2rem;
+      }
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>청송파천우체국 EMS 요금 계산기</h1>
-      <p>우체국 공식 요금 그대로, 별도 추가요금이나 수수료가 없습니다.</p>
+  <header class="top-banner">
+    <div class="top-banner-inner">
+      <div class="ems-logo">EMS</div>
+      <div>
+        <h1>청송파천우체국 EMS 요금 계산기</h1>
+        <p>청송파천우체국은 우체국 공식 요금 그대로 안내드리며, 별도 추가요금이나 수수료는 없습니다.</p>
+      </div>
     </div>
+  </header>
 
-    <div class="card">
-      <div class="form-group">
-        <label for="country">1. 도착 국가 선택</label>
-        <select id="country"></select>
+  <main class="container">
+    <section class="card">
+      <label for="countrySearch" class="section-label">1. 도착 국가 선택</label>
+      <input
+        type="text"
+        id="countrySearch"
+        class="search-input"
+        placeholder="국가명 검색 (예: 프랑스, 미국, 일본, 독일, 캄보디아)"
+        autocomplete="off"
+      />
+      <select id="country" class="country-select"></select>
+
+      <div class="weight-header">
+        <label for="weight" class="section-label" style="margin-bottom:0;">2. 실중량 입력 (kg)</label>
+        <span class="weight-sub">0.5kg 단위 올림 계산</span>
       </div>
 
-      <div class="form-group">
-        <label for="weight">2. 실중량 입력 (kg)</label>
-        <input type="number" id="weight" min="0.1" max="30" step="0.1" value="1.0" placeholder="예: 1.5" />
-        <p class="hint">최소 0.5kg ~ 최대 30.0kg 구간으로 자동 올림 계산됩니다.</p>
-      </div>
-
-      <div class="vol-box">
-        <div class="vol-title">
-          부피무게 계산 (선택)
-          <span>가로 × 세로 × 높이 ÷ 6,000</span>
+      <div class="gauge-row">
+        <button type="button" id="minusBtn" class="step-btn" aria-label="무게 감소">-</button>
+        <div class="weight-box">
+          <input type="number" id="weight" min="0.5" max="30" step="0.5" value="1.0" />
+          <span class="weight-unit">kg</span>
         </div>
+        <button type="button" id="plusBtn" class="step-btn" aria-label="무게 증가">+</button>
+      </div>
+
+      <div class="slider-wrap">
+        <input
+          type="range"
+          id="weightSlider"
+          class="gauge-slider"
+          min="0"
+          max="62"
+          step="1"
+          value="2"
+        />
+        <div class="slider-ticks">
+          <span>0.5kg</span>
+          <span>15kg</span>
+          <span>30kg</span>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="vol-toggle-row">
+        <label class="checkbox-label" for="useVolToggle">
+          <input type="checkbox" id="useVolToggle" />
+          부피무게 함께 계산하기 (선택)
+        </label>
+        <span class="vol-formula">(가로×세로×높이)/6000</span>
+      </div>
+
+      <div id="volPanel" class="vol-panel">
+        <div class="box-preset-title">우체국 박스 규격 선택</div>
+        <div class="box-chips" id="boxChips"></div>
         <div class="vol-grid">
           <input type="number" id="dimW" min="0" step="1" placeholder="가로(cm)" />
           <input type="number" id="dimD" min="0" step="1" placeholder="세로(cm)" />
           <input type="number" id="dimH" min="0" step="1" placeholder="높이(cm)" />
         </div>
+        <div class="vol-summary" id="volSummary">박스를 선택하거나 가로·세로·높이를 직접 입력하세요.</div>
+      </div>
+    </section>
+
+    <section class="result-card">
+      <div class="result-top">
+        <div class="result-heading">예상 EMS 요금 조회 결과</div>
+        <div class="type-pill">비서류 (일반 물품)</div>
       </div>
 
-      <div class="result-card">
-        <div class="result-badge" id="regionBadge">적용 지역: 특정국가</div>
-        <div class="result-label">예상 EMS 요금 (비서류 일반 물품)</div>
-        <div class="result-price" id="priceDisplay">0원</div>
-        <div class="result-detail" id="detailDisplay">국가를 선택하고 무게를 입력해 주세요.</div>
+      <div class="result-body">
+        <div>
+          <div class="meta-line">
+            도착 국가: <strong id="selectedCountryText">프랑스</strong>
+            <span class="zone-badge" id="zoneBadge">적용 지역: 특정국가</span>
+          </div>
+          <div class="meta-line">
+            적용 중량: <span class="applied-weight" id="appliedWeightText">1.0 kg</span>
+            <span class="weight-basis" id="weightBasisText">(실중량 기준)</span>
+          </div>
+        </div>
+
+        <div class="price-block">
+          <div class="price-label">예상 발송 요금</div>
+          <div class="price-value" id="priceText">36,000<span>원</span></div>
+        </div>
       </div>
 
-      <div class="notice">
-        • 청송파천우체국은 우체국 공식 요금 그대로 안내드리며, 별도 추가요금이나 수수료는 없습니다.<br />
-        • 실제 발송 시 박스 포장 후 측정한 부피무게가 실중량보다 큰 경우, 부피무게 기준으로 요금이 적용됩니다.
+      <div class="result-notes">
+        • 청송파천우체국은 <strong>우체국 공식 요금 그대로</strong> 안내드리며, 별도 추가요금이나 수수료는 없습니다.<br />
+        • 실제 발송 시 포장 후 측정된 <strong>부피무게</strong> 결과에 따라 적용 무게가 달라질 수 있습니다.
       </div>
+    </section>
 
-      <div class="btn-group">
-        <a href="http://pf.kakao.com/_AcmxoG" target="_blank" rel="noopener noreferrer" class="btn btn-kakao">
-          카카오톡 채널 문의하기
-        </a>
-        <a href="https://blog.naver.com/pcpostems/223765834189" target="_blank" rel="noopener noreferrer" class="btn btn-blog">
-          우체국 블로그 / 이용 안내
-        </a>
-      </div>
+    <div class="btn-row">
+      <a href="http://pf.kakao.com/_AcmxoG" target="_blank" rel="noopener noreferrer" class="btn btn-kakao">
+        카카오톡 채널 문의하기
+      </a>
+      <a href="https://blog.naver.com/pcpostems/223765834189" target="_blank" rel="noopener noreferrer" class="btn btn-blog">
+        우체국 블로그 / 이용 안내
+      </a>
     </div>
-
-    <div class="footer">
-      청송파천우체국 해외배송 · EMS 공식 요금 안내
-    </div>
-  </div>
+  </main>
 
   <script>
     const WEIGHT_STEPS = [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5, 15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.5, 19.0, 19.5, 20.0, 20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5, 26.0, 26.5, 27.0, 27.5, 28.0, 28.5, 29.0, 29.5, 30.0];
@@ -1848,6 +2191,17 @@
       ]
 };
 
+    // 우체국 박스 기준
+    const POST_BOXES = [
+      { id: "1호", label: "1호", w: 22, d: 19, h: 9, refWeight: 0.75 },
+      { id: "2호", label: "2호", w: 27, d: 18, h: 15, refWeight: 1.25 },
+      { id: "2-1호", label: "2-1호", w: 35, d: 25, h: 10, refWeight: 1.5 },
+      { id: "3호", label: "3호", w: 34, d: 25, h: 21, refWeight: 3.0 },
+      { id: "4호", label: "4호", w: 41, d: 31, h: 28, refWeight: 6.0 },
+      { id: "5호", label: "5호", w: 48, d: 36, h: 34, refWeight: 10.0 },
+      { id: "EMS L", label: "EMS L", w: 54, d: 39, h: 34, refWeight: 12.0 }
+    ];
+
     const COUNTRY_GROUPS = [
       {
         label: "주요 국가 (특정국가)",
@@ -1890,82 +2244,234 @@
       }
     ];
 
+    const countrySearch = document.getElementById("countrySearch");
     const countrySelect = document.getElementById("country");
     const weightInput = document.getElementById("weight");
+    const weightSlider = document.getElementById("weightSlider");
+    const minusBtn = document.getElementById("minusBtn");
+    const plusBtn = document.getElementById("plusBtn");
+    const useVolToggle = document.getElementById("useVolToggle");
+    const volPanel = document.getElementById("volPanel");
+    const boxChips = document.getElementById("boxChips");
     const dimW = document.getElementById("dimW");
     const dimD = document.getElementById("dimD");
     const dimH = document.getElementById("dimH");
-    const regionBadge = document.getElementById("regionBadge");
-    const priceDisplay = document.getElementById("priceDisplay");
-    const detailDisplay = document.getElementById("detailDisplay");
+    const volSummary = document.getElementById("volSummary");
 
-    function initCountries() {
+    const selectedCountryText = document.getElementById("selectedCountryText");
+    const zoneBadge = document.getElementById("zoneBadge");
+    const appliedWeightText = document.getElementById("appliedWeightText");
+    const weightBasisText = document.getElementById("weightBasisText");
+    const priceText = document.getElementById("priceText");
+
+    let activeBoxId = null;
+
+    function populateCountries(filter = "", preferredName = "프랑스") {
+      const q = filter.trim().toLowerCase();
+      countrySelect.innerHTML = "";
+      let firstOption = null;
+      let preferredOption = null;
+
       COUNTRY_GROUPS.forEach(group => {
+        const matched = group.items.filter(item => item.name.toLowerCase().includes(q));
+        if (matched.length === 0) return;
+
         const optgroup = document.createElement("optgroup");
         optgroup.label = group.label;
-        group.items.forEach(item => {
+
+        matched.forEach(item => {
           const opt = document.createElement("option");
           opt.value = item.zone;
           opt.textContent = item.name;
           opt.dataset.badge = item.badge;
           optgroup.appendChild(opt);
+          if (!firstOption) firstOption = opt;
+          if (item.name === preferredName) preferredOption = opt;
         });
+
         countrySelect.appendChild(optgroup);
+      });
+
+      if (preferredOption) {
+        preferredOption.selected = true;
+      } else if (firstOption) {
+        firstOption.selected = true;
+      }
+      calculate();
+    }
+
+    function initBoxChips() {
+      POST_BOXES.forEach(box => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "box-chip";
+        btn.textContent = box.label;
+        btn.dataset.boxId = box.id;
+        btn.addEventListener("click", () => {
+          activeBoxId = activeBoxId === box.id ? null : box.id;
+          document.querySelectorAll(".box-chip").forEach(el => {
+            el.classList.toggle("active", el.dataset.boxId === activeBoxId);
+          });
+          if (activeBoxId) {
+            dimW.value = box.w;
+            dimD.value = box.d;
+            dimH.value = box.h;
+          } else {
+            dimW.value = "";
+            dimD.value = "";
+            dimH.value = "";
+          }
+          calculate();
+        });
+        boxChips.appendChild(btn);
       });
     }
 
-    function calculate() {
-      const selectedOption = countrySelect.options[countrySelect.selectedIndex];
-      const zone = selectedOption.value;
-      const badge = selectedOption.dataset.badge;
-      const countryName = selectedOption.textContent;
+    function syncSliderFill() {
+      const pct = (parseInt(weightSlider.value, 10) / 62) * 100;
+      weightSlider.style.background = `linear-gradient(to right, var(--primary) 0%, var(--primary) ${pct}%, #d1d5db ${pct}%, #d1d5db 100%)`;
+    }
 
-      regionBadge.textContent = `적용 지역: ${badge}`;
+    function findClosestStepIndex(val) {
+      if (isNaN(val) || val <= 0.5) return 0;
+      if (val > 30) return WEIGHT_STEPS.length;
+      const idx = WEIGHT_STEPS.findIndex(step => val <= step + 1e-9);
+      return idx === -1 ? WEIGHT_STEPS.length - 1 : idx;
+    }
+
+    function getActiveBoxMatch(w, d, h) {
+      return POST_BOXES.find(b => b.w === w && b.d === d && b.h === h) || null;
+    }
+
+    function calculate() {
+      const opt = countrySelect.options[countrySelect.selectedIndex];
+      if (!opt) return;
+
+      const zone = opt.value;
+      const badge = opt.dataset.badge;
+      const countryName = opt.textContent;
+
+      selectedCountryText.textContent = countryName;
+      zoneBadge.textContent = `적용 지역: ${badge}`;
 
       const actualRaw = parseFloat(weightInput.value);
       const actualWeight = isNaN(actualRaw) ? 0 : actualRaw;
-      const w = parseFloat(dimW.value) || 0;
-      const d = parseFloat(dimD.value) || 0;
-      const h = parseFloat(dimH.value) || 0;
-      const volWeight = (w > 0 && d > 0 && h > 0) ? (w * d * h) / 6000 : 0;
 
-      // 실중량 미입력(0 이하) 시 안내 처리
+      let volWeight = 0;
+      let matchedBox = null;
+
+      if (useVolToggle.checked) {
+        const w = parseFloat(dimW.value) || 0;
+        const d = parseFloat(dimD.value) || 0;
+        const h = parseFloat(dimH.value) || 0;
+        if (w > 0 && d > 0 && h > 0) {
+          matchedBox = getActiveBoxMatch(w, d, h);
+          const calcVol = (w * d * h) / 6000;
+          volWeight = matchedBox ? Math.max(calcVol, matchedBox.refWeight) : calcVol;
+          volSummary.textContent = matchedBox
+            ? `우체국 ${matchedBox.id} 규격 적용 (부피중량 구간 ${matchedBox.refWeight}kg / 계산값 ${calcVol.toFixed(2)}kg)`
+            : `계산된 부피무게: ${calcVol.toFixed(2)}kg`;
+        } else {
+          volSummary.textContent = "박스를 선택하거나 가로·세로·높이를 직접 입력하세요.";
+        }
+      }
+
       if (actualWeight <= 0) {
-        priceDisplay.textContent = volWeight > 0 ? "실중량 입력 필요" : "0원";
-        detailDisplay.textContent = volWeight > 0
-          ? `부피무게는 ${volWeight.toFixed(2)}kg입니다. 정확한 비교를 위해 실중량(kg)을 입력해 주세요.`
-          : "실중량(kg)을 입력해 주세요.";
+        appliedWeightText.textContent = volWeight > 0 ? `${volWeight.toFixed(2)} kg` : "0 kg";
+        weightBasisText.textContent = volWeight > 0 ? "(실중량 입력 필요)" : "(무게 입력 필요)";
+        priceText.innerHTML = volWeight > 0 ? `실중량 입력` : `0<span>원</span>`;
         return;
       }
 
-      // 부동소수점 경계값 보정
       const appliedRaw = Math.round(Math.max(actualWeight, volWeight) * 1000) / 1000;
 
       if (appliedRaw > 30) {
-        priceDisplay.textContent = "접수 불가";
-        detailDisplay.textContent = `적용 무게 ${appliedRaw.toFixed(2)}kg (EMS 최대 30kg 초과)`;
+        appliedWeightText.textContent = `${appliedRaw.toFixed(2)} kg`;
+        weightBasisText.textContent = "(EMS 30kg 초과)";
+        priceText.innerHTML = `접수 불가`;
         return;
       }
 
-      const idx = WEIGHT_STEPS.findIndex(step => appliedRaw <= step + 1e-9);
+      const idx = findClosestStepIndex(appliedRaw);
       const billedWeight = WEIGHT_STEPS[idx];
       const price = EMS_RATES[zone][idx];
 
-      priceDisplay.textContent = `${price.toLocaleString("ko-KR")}원`;
-
-      if (volWeight > actualWeight) {
-        detailDisplay.textContent = `${countryName} · 부피무게(${volWeight.toFixed(2)}kg) 적용 → ${billedWeight}kg 구간 요금`;
+      appliedWeightText.textContent = `${billedWeight} kg`;
+      if (useVolToggle.checked && volWeight > actualWeight) {
+        weightBasisText.textContent = matchedBox
+          ? `(우체국 ${matchedBox.id} 부피무게 기준)`
+          : `(부피무게 ${volWeight.toFixed(2)}kg 기준)`;
       } else {
-        detailDisplay.textContent = `${countryName} · 실중량(${actualWeight.toFixed(2)}kg) 기준 → ${billedWeight}kg 구간 요금`;
+        weightBasisText.textContent = `(실중량 ${actualWeight}kg 기준)`;
       }
+
+      priceText.innerHTML = `${price.toLocaleString("ko-KR")}<span>원</span>`;
     }
 
-    initCountries();
-    [countrySelect, weightInput, dimW, dimD, dimH].forEach(el => {
-      el.addEventListener("input", calculate);
-      el.addEventListener("change", calculate);
+    countrySearch.addEventListener("input", () => {
+      const currentName = countrySelect.options[countrySelect.selectedIndex]?.textContent || "프랑스";
+      populateCountries(countrySearch.value, currentName);
     });
-    calculate();
+
+    countrySelect.addEventListener("change", calculate);
+
+    weightSlider.addEventListener("input", () => {
+      const idx = parseInt(weightSlider.value, 10);
+      weightInput.value = WEIGHT_STEPS[idx];
+      syncSliderFill();
+      calculate();
+    });
+
+    weightInput.addEventListener("input", () => {
+      const val = parseFloat(weightInput.value);
+      if (!isNaN(val) && val >= 0.5 && val <= 30) {
+        const idx = Math.min(WEIGHT_STEPS.length - 1, findClosestStepIndex(val));
+        weightSlider.value = idx;
+        syncSliderFill();
+      }
+      calculate();
+    });
+
+    minusBtn.addEventListener("click", () => {
+      const curIdx = Math.min(WEIGHT_STEPS.length - 1, findClosestStepIndex(parseFloat(weightInput.value) || 0.5));
+      const nextIdx = Math.max(0, curIdx - 1);
+      weightInput.value = WEIGHT_STEPS[nextIdx];
+      weightSlider.value = nextIdx;
+      syncSliderFill();
+      calculate();
+    });
+
+    plusBtn.addEventListener("click", () => {
+      const curIdx = Math.min(WEIGHT_STEPS.length - 1, findClosestStepIndex(parseFloat(weightInput.value) || 0.5));
+      const nextIdx = Math.min(WEIGHT_STEPS.length - 1, curIdx + 1);
+      weightInput.value = WEIGHT_STEPS[nextIdx];
+      weightSlider.value = nextIdx;
+      syncSliderFill();
+      calculate();
+    });
+
+    useVolToggle.addEventListener("change", () => {
+      volPanel.classList.toggle("active", useVolToggle.checked);
+      calculate();
+    });
+
+    [dimW, dimD, dimH].forEach(el => {
+      el.addEventListener("input", () => {
+        const w = parseFloat(dimW.value) || 0;
+        const d = parseFloat(dimD.value) || 0;
+        const h = parseFloat(dimH.value) || 0;
+        const matched = getActiveBoxMatch(w, d, h);
+        activeBoxId = matched ? matched.id : null;
+        document.querySelectorAll(".box-chip").forEach(chip => {
+          chip.classList.toggle("active", chip.dataset.boxId === activeBoxId);
+        });
+        calculate();
+      });
+    });
+
+    initBoxChips();
+    populateCountries("", "프랑스");
+    syncSliderFill();
   </script>
 </body>
 </html>
